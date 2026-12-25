@@ -120,7 +120,7 @@ with overview:
             tab=grouped(f,"hour_band")
             tab["hour_band"]=pd.Categorical(tab.hour_band,categories=BANDS,ordered=True);tab=tab.sort_values("hour_band")
             fig=go.Figure(go.Bar(x=tab.hour_band.astype(str),y=tab.margin,marker_color=[RED if x<0 else TEAL for x in tab.margin],text=[money(x) for x in tab.margin],textposition="auto"))
-            fig.update_xaxes(title="IST hour band",categoryorder="array",categoryarray=BANDS)
+            fig.update_xaxes(title="IST hour band",type="category",categoryorder="array",categoryarray=BANDS)
             fig.update_yaxes(title="INR per delivered order",zeroline=True,zerolinecolor=MUTED)
             show_chart(fig,"band_margin",315)
         st.divider()
