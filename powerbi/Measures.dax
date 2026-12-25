@@ -1,0 +1,48 @@
+// Reference formulas for the six visible KPI cards and the Study Week calculated column.
+// These are not a model export. The project owner's seventh measure was not supplied.
+// Do not create extra measures or alter the verified PBIX merely to match this reference.
+// If names differ in the PBIX, keep the actual names. Paste individual expressions only if rebuilding.
+
+Margin per Order =
+VAR NetRevenue =
+    0.22 *
+       (SUM('vw_M5_Dashboard_Orders'[gmv]) -
+        SUM('vw_M5_Dashboard_Orders'[discount])) +
+    SUM('vw_M5_Dashboard_Orders'[delivery_fee])
+VAR TotalCost =
+    SUM('vw_M5_Dashboard_Orders'[rider_cost]) +
+    7 * [Total Orders] +
+    SUM('vw_M5_Dashboard_Orders'[allocated_store_cost])
+RETURN DIVIDE(NetRevenue - TotalCost, [Total Orders])
+
+Night Repeat Rate =
+VAR Buyers =
+    CALCULATETABLE(
+        VALUES('vw_M5_Dashboard_Orders'[customer_id]),
+        KEEPFILTERS('vw_M5_Dashboard_Orders'[day_period] = "Night"),
+        KEEPFILTERS('vw_M5_Dashboard_Orders'[business_date] >= DATE(2026,9,28)),
+        KEEPFILTERS('vw_M5_Dashboard_Orders'[business_date] < DATE(2026,11,23))
+    )
+VAR RepeatBuyers =
+    FILTER(
+        Buyers,
+        CALCULATE(
+            [Total Orders],
+            KEEPFILTERS('vw_M5_Dashboard_Orders'[day_period] = "Night"),
+            KEEPFILTERS('vw_M5_Dashboard_Orders'[business_date] >= DATE(2026,9,28)),
+            KEEPFILTERS('vw_M5_Dashboard_Orders'[business_date] < DATE(2026,11,23))
+        ) >= 2
+    )
+RETURN DIVIDE(COUNTROWS(RepeatBuyers), COUNTROWS(Buyers))
+// Format 0.00% (expected 85.72% with all slicers clear).
+// Day-only slice has no night buyers, so blank is correct.
+
+// Dashboard KPI definitions (if rebuilding):
+Total Orders = DISTINCTCOUNT('vw_M5_Dashboard_Orders'[order_id])
+Total GMV = SUM('vw_M5_Dashboard_Orders'[gmv])
+AOV = DIVIDE([Total GMV], [Total Orders])
+On-time % = DIVIDE(SUM('vw_M5_Dashboard_Orders'[on_time_flag]), SUM('vw_M5_Dashboard_Orders'[on_time_eligible]))
+
+// New COLUMN, not measure:
+Study Week =
+INT(DATEDIFF(DATE(2026,8,3),'vw_M5_Dashboard_Orders'[business_date],DAY)/7)+1
