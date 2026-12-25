@@ -11,6 +11,53 @@ Free delivery raised night orders per assigned user by 14.85%, but night contrib
 - Power BI Desktop / Power BI Service: original dashboard and publishing. DAX calculated measures and Study Week column.
 - Provided Zippto Night Owl v1.1 dataset: orders, customers, stores, riders, experiment_assignment, cost_rider_by_hour, cost_sheet.json, questions and original README. The raw input files and imported PBIX are private local files, not published in this repo.
 
+## 📁 Project Structure
+
+```text
+Zippto-Night-Owl-Analytics/
+│
+├── SQL/
+│   ├── 01_Data_Cleaning.sql
+│   ├── 02_Business_answers.sql
+│   ├── 03_Unit_Economics.sql
+│   └── 04_Dashboard_View.sql
+│
+├── python/
+│   └── M4_Experiment_Analysis.py
+│
+├── powerbi/
+│   └── Measures.dax
+│
+├── dashboard/
+│   ├── app.py
+│   ├── dashboard_logic.py
+│   ├── prepare_data.py
+│   ├── dashboard_metrics.csv
+│   ├── repeat_counts.csv
+│   ├── summary.json
+│   ├── requirements.txt
+│   └── README.md
+│
+├── docs/
+│   ├── M1_Data_Quality.md
+│   ├── CFO_memo.md
+│   ├── M7_AI_Judgment.md
+│   └── report.pdf
+│
+├── outputs/
+│   ├── answer_table.csv
+│   ├── experiment_metrics.csv
+│   ├── experiment_weekly.csv
+│   └── unit_economics.csv
+│
+├── bonus/
+│   └── Bonus_Analysis.sql
+│
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
 ## Submission files
 | Requirement | File |
 |---|---|
@@ -30,7 +77,18 @@ Existing database: retain the current cleaned tables and Power BI view. Run 01 i
 
 Python: install only the Python dependencies with `python -m pip install -r requirements.txt`. SQL Server/SSMS/Power BI Desktop and the SQL Server ODBC driver are separate tools, not pip packages. Run `python python/M4_Experiment_Analysis.py` from the repo root. Use the server name from SSMS; optional environment variables ZIPTO_SQL_SERVER, ZIPTO_SQL_DATABASE, ZIPTO_ODBC_DRIVER override the defaults. Never commit machine details or credentials. The original user script was refined to make cohort boundaries, margin definitions, customer-level inference and validation explicit. The supplementary analyses were independently checked against CSVs, not rerun on the owner's SQL Server here.
 
-Power BI: use the existing PBIX and view; no new dashboard or new DAX measures required. The six visible KPI reference formulas are documented; the exact seventh locally created measure has not been provided. All slicers clear: 316,981; ₹179.63M; ₹566.69; ₹86.32 base full margin/order; 85.72% night repeat; 67.82% on-time. Publish a permitted public link, then test it incognito. Do not upload the original imported data model or raw dataset unless specifically authorized.
+Power BI: use the existing PBIX and view; no new dashboard or new DAX measures required. The six visible KPI reference formulas are documented; the exact seventh locally created measure has not been provided. All slicers clear: 316,981; ₹179.63M; ₹566.69; ₹86.32 base full margin/order; 85.72% night repeat; 67.82% on-time. 
+## 📊 Live Dashboard & Project Report
+
+- [Live Interactive Dashboard — Streamlit](https://zippto-night-owl-analytics-gsvz9nauqmju6u2thbb5pb.streamlit.app/)
+- [Complete Analysis Report & CFO Memo](docs/report.pdf)
+- [12 Business Questions and Answers](outputs/answer_table.csv)
+
+The interactive dashboard includes city, store, hour band,
+study week and experiment group filters, KPI analysis,
+city-to-store drill-down, experiment results and a
+rule-based Ask-the-Data assistant.
+
 
 ## Validation and limitations
-The actual dataset was independently audited (four automated regression checks passed). Outputs are aggregated reference results, cross-checked against user-supplied SQL for store costs and Q6/Q7/Q9. The final modified scripts have not been executed against the user's SQL Server in this environment; validate locally. M2 charges all 896 enabled store-nights including any empty ones; actual data has none. Night repeat is conditional on night buyers. Causal experiment comparisons use all assigned users. Bonus analysis is optional; no ask-the-data chatbot was implemented.
+The actual dataset was independently audited (four automated regression checks passed). Outputs are aggregated reference results, cross-checked against user-supplied SQL for store costs and Q6/Q7/Q9. The final modified scripts have not been executed against the user's SQL Server in this environment; validate locally. M2 charges all 896 enabled store-nights including any empty ones; actual data has none. Night repeat is conditional on night buyers. Causal experiment comparisons use all assigned users. 
